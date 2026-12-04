@@ -3,10 +3,9 @@ class Solution:
         seen = {0:1}
         pre = 0 
         ans = 0 
-        for i in range(len(nums)):
-            pre += nums[i]
+        for x in nums:
+            pre += x 
             m = pre%k
-
-            ans  += seen.get(m,0)
-            seen[m] = seen.get(m,0) +1
-        return ans
+            ans += seen.get(m,0)
+            seen[m] = seen.get(m,0) + 1
+        return ans 
