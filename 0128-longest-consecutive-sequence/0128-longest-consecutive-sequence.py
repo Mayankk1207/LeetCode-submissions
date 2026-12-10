@@ -1,18 +1,17 @@
-class Solution(object):
-    def longestConsecutive(self, nums):
-        """
-        :type nums: List[int]
-        :rtype: int
-        """
-        maxm = 0
+class Solution:
+    def longestConsecutive(self, nums: List[int]) -> int:
         seen = set(nums)
-        cnt = 0 
+        curr = 0 
+        ans = 0 
+        len1 = 1 
+
         for x in seen:
-            if x-1 not in seen:
+            if x - 1 not in seen:
                 curr = x 
-                cnt = 1
+                len1 = 1
                 while curr + 1 in seen:
-                    curr +=1
-                    cnt +=1
-                maxm = max(cnt,maxm)
-        return maxm
+                    curr +=1 
+                    len1+=1 
+            ans = max(ans,len1)
+        return ans 
+        
